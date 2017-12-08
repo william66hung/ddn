@@ -11,7 +11,7 @@ function createArticle(fileHash, fileName, title, description, secret, secondSec
   if (!fileHash || fileHash.length == 0) {
     throw new Error('Invalid fileHash format')
   }
-  var fee = (Math.floor(bytes.length / 200) + 1) * 0.1 * constants.coin
+  var fee = constants.fees.article
   
 	var transaction = {
 		type: 15,
