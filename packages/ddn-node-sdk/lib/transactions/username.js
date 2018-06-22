@@ -17,8 +17,8 @@ function createUsername(name, secret, secondSecret) {
 	var transaction = {
 		type: transactionTypes.USERINFO,
 		nethash: options.get('nethash'),
-		amount: 0,
-		fee: fee,
+		amount: "0",    //bignum update
+		fee: fee + "",
 		recipientId: null,
 		senderPublicKey: keys.publicKey,
 		timestamp: slots.getTime() - options.get('clientDriftSeconds'),
