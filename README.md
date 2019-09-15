@@ -1,11 +1,12 @@
+[中文版](./README-zh-CN.md) | [English](./README.md)
+
 # DDN
 
-DDN is a blockchain system.
+DDN, Data Delivery Network, is next generation blockchain system.
 
 More infomation please visit our [official website](https://www.ddn.link)
 
 ## System Dependency
-## 系统依赖
 
 - nodejs v8+
 - npm 5.3+
@@ -65,7 +66,6 @@ npm install
 ```
 
 ## Run 
-## 启动DDN
 
 ```
 cd DDN && node app.js
@@ -74,7 +74,6 @@ cd DDN && ./ddnd start
 ```
 
 ## Usage
-## app.js一些参数
 
 ```
 node app.js --help
@@ -97,7 +96,6 @@ node app.js --help
     --base <dir>               Base directory
 ```
 ## Default localnet genesis account
-## locatnet开发网络默认的创世账户有币，可以给其它账号转账
 
 **Note**: You can replace the [*] of the address with `D`、`E`...
 
