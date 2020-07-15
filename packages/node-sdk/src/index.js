@@ -1,38 +1,57 @@
 import init from './init'
+import options from './options'
+import constants from './constants'
+import slots from './time/slots'
+import format from './time/format'
+import crypto from './utils/crypto'
+import transfer from './transactions/transfer'
+import delegate from './transactions/delegate'
+import signature from './transactions/signature'
+import transaction from './transactions/transaction'
+import vote from './transactions/vote'
+import username from './transactions/username'
+import multisignature from './transactions/multisignature'
+import dapp from './transactions/dapp'
+import aob from './transactions/aob'
+import evidence from './transactions/evidence'
+import dao from './transactions/dao'
+import exchange from './transactions/exchange'
+import coupon from './transactions/coupon'
+import assetPlugin from './transactions/asset-plugin'
 
 export default {
   init,
   // utils
-  options: require('./options').default,
-  constants: require('./constants').default,
+  options,
+  constants,
   utils: {
-    slots: require('./time/slots').default,
-    format: require('./time/format').default
+    slots,
+    format
   },
-  crypto: require('./utils/crypto').default,
+  crypto,
 
   // base
-  transfer: require('./transactions/transfer').default,
-  delegate: require('./transactions/delegate').default,
-  signature: require('./transactions/signature').default,
-  transaction: require('./transactions/transaction').default,
-  vote: require('./transactions/vote').default,
-  username: require('./transactions/username').default,
-  multisignature: require('./transactions/multisignature').default,
+  transfer,
+  delegate,
+  signature,
+  transaction,
+  vote,
+  username,
+  multisignature,
 
   // dapp
-  dapp: require('./transactions/dapp').default,
+  dapp,
 
   // aob
-  aob: require('./transactions/aob').default,
+  aob,
 
   // dao
-  evidence: require('./transactions/evidence').default,
-  dao: require('./transactions/dao').default,
-  exchange: require('./transactions/exchange').default,
+  evidence,
+  dao,
+  exchange,
 
   // coupon
-  coupon: require('./transactions/coupon').default,
+  coupon,
 
-  assetPlugin: require('./transactions/asset-plugin').default
+  assetPlugin
 }
