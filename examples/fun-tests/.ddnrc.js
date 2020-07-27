@@ -18,6 +18,7 @@ module.exports = {
   net: "testnet",
   nethash: "0ab796cd",
   payloadLimitSize: "8mb",
+  clientDriftSeconds: 5,
 
   /**
    * About Api
