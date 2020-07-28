@@ -5,10 +5,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *-------------------------------------------------------------------------------------------- */
 
-// import constants from './constants.ddn'
-import constants from './constants.hbl'
-import options from '../utils/options'
-
-constants.net = constants[options.get('net')]
+import constants from './constants.ddn'
+// import constants from './constants.hbl'
 
 export default constants
