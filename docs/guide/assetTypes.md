@@ -23,7 +23,7 @@ localeTitle: DDN交易类型       # 本地化标题
   DAPP_IN: 6, // DAPP DEPOSIT
   DAPP_OUT: 7, // DAPP WITHDRAW
 
-  MULTITRANSFER: 8, 
+  MULTITRANSFER: 8,
   USERINFO: 9,
 
   // Evidence: 20-39,
