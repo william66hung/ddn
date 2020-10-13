@@ -7,7 +7,7 @@ sidebar_label: Database
 ## 1. 数据库配置
 &emsp;&emsp;DDN区块链系统支持多种数据库：MySql、SqlServer、Sqlite、Postgres、MariaDB，用户可以根据需要自由选择。<br/>
 &emsp;&emsp;数据库相关的参数在config.database.js中进行配置，具体项目和含义如下：
-```
+```js
 exports.dbSettings = {
     connection: {
         host: "127.0.0.1", //数据库IP地址
@@ -30,7 +30,7 @@ exports.dbSettings = {
 ### &emsp;a. 模型定义规范
 &emsp;&emsp;一个数据模型定义对应一个js文件，模型定义文件统一放在/src/db/sequelize/models目录中。<br/>
 &emsp;&emsp;模型定义文件遵循sequelize规范，内容格式如下：
-```
+```js
 module.exports = (connection) = >{
     //peer即是当前模型定义的名称，全小写，支持26个英文字母、数字和下划线
     return connection.define('peer', {
@@ -84,7 +84,7 @@ module.exports = (connection) = >{
 
 方法列表：<br/>
 
-```
+```js
 /**
  * 插入数据
  * @param {*} modelName 模型名称
@@ -233,7 +233,7 @@ static clear(modelName, truncate, cb)
 &emsp;&emsp;数据升级是系统已经开始运行，已经存在业务数据的情况下，需要对数据库的结构或者数据进行修改的一种机制。<br/>
 &emsp;&emsp;数据升级采用版本号和Sql语句升级方式，在db-upgrade.js文件内，将升级语句写在getVersionChanges方法内，系统重启后即可完成数据的升级。<br/><br/>
 &emsp;&emsp;升级代码书写如下：<br/>
-```
+```js
 static getVersionChanges() {
     return {
         1: [],
