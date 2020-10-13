@@ -6,7 +6,7 @@ sidebar_label: Peer Install Mainnet
 
 # DDN 主网（mainnet）节点安装
 
-**PS: 测试网络节点安装方法，请参考这里：[测试网络节点安装](./peer-install-testnet.md) **
+**PS: 测试网络节点安装方法，请参考这里：[测试网络节点安装](./peer-install-testnet.md)**
 
 如果没有特别说明，文中所列出的代码，都是需要在 `ubuntu 16.04 64位` 操作系统之下的命令行中运行的 shell 命令，`$` 为命令行提示符，`#` 为注释说明。
 
@@ -31,7 +31,7 @@ sidebar_label: Peer Install Mainnet
 
 ```sh
 # 安装依赖包
-$ sudo apt-get install curl wget git ntp sqlite3 libssl-dev openssl make gcc g++ autoconf automake python build-essential -y
+$ sudo apt-get install curl wget git ntp sqlite3 libssl-dev openssl make gcc g++ autoconf automake python build-essential cron wget -y
 ```
 
 如果出现 sqlite3 安装失败等问题，请参考下面的`常见问题`。
@@ -167,7 +167,7 @@ $ ./ddnd restart
 
 ## 5 查看节点
 
-用浏览器查看节点运行情况，在浏览器里输入网址 `http://yourip:8001/api/blocks/getHeight`，应该返回如下信息：
+用浏览器查看节点运行情况，在浏览器里输入网址 `http://yourip:8000/api/blocks/getHeight`，应该返回如下信息：
 
 ```
 {"success":true,"height":"3"}
@@ -354,4 +354,10 @@ $ sudo apt install python g++ node-gyp  node-pre-gyp libsqlite3-dev
 
 ```
 $ npm install sqlite3 --build-from-source  --registry=https://registry.npm.taobao.org
+```
+### 6.7 nvm无法安装
+
+若无法访问raw.githubusercontent.com，可在/etc/hosts增加如下内容
+```
+151.101.76.133    raw.githubusercontent.com
 ```
