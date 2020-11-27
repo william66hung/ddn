@@ -1,6 +1,6 @@
 ---
 id: ddn-integration-exchange
-title: 交易平台对接文档
+title: 交易平台对接
 sidebar_label: integration exchange
 ---
 
@@ -230,7 +230,7 @@ DDN提供了下面2种方式进行转账操作。
 
 ```js
 const ddnJs = require('ddn-js')
-ddnJs.options.set('nethash',"0ab796cd")
+ddnJs.options.set('nethash',"0ab796cd") // 这里的nathash是测试解节点的nethash，正式节点请切换成正式的nethash
 const recipientId = "DqLGmWLxtawABxgBrcn5Zmg86v3Aq9Jnb"
 const amount = 70000000
 const secret = "horse dinosaur brand october spoon news install tongue token pig napkin leg"
