@@ -1,22 +1,13 @@
-import { init, getUnconfirmedTransactions } from '../../plugins/api'
+import { init, getContractResults } from '../../plugins/api'
 
 module.exports = {
-  command: 'getUnconfirmedTransactions',
-  aliases: 'guts',
-  desc: 'Get unconfirmed transactions list',
-  builder: {
-    key: {
-      alias: 'k',
-      describe: 'sender public key'
-    },
-    address: {
-      alias: 'a',
-      describe: 'address'
-    }
-  },
+  command: 'results [id]',
+  aliases: 'rs',
+  desc: 'Get contract results list',
+  builder: {},
 
   handler: function (argv) {
     init(argv)
-    getUnconfirmedTransactions(argv)
+    getContractResults(argv)
   }
 }

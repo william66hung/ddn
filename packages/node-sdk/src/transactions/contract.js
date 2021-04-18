@@ -1,25 +1,30 @@
 import DdnUtils from '@ddn/utils'
+// import { Compiler } from '@ddn/contract'
 
 import crypto from '../utils/crypto'
 
 import slots from '../time/slots'
 import { config, constants } from '../config'
 
-async function createContract (options, secret, secondSecret) {
+async function deploy (options, secret, secondSecret) {
   const keys = crypto.getKeys(secret)
 
   const fee = DdnUtils.bignum.multiply(constants.net.fees.contract, constants.fixedPoint)
 
   const timestamp = slots.getTime() - config.clientDriftSeconds
+  // const compiler = new Compiler()
+  // const { metadata } = compiler.compile(options.code)
+
+  // console.log(metadata.toJSONObject())
 
   const contract = {
     name: options.name,
     gas_limit: `${options.gasLimit}`,
-    publisher: await crypto.generateAddress(keys.publicKey, constants.tokenPrefix),
+    owner: await crypto.generateAddress(keys.publicKey, constants.tokenPrefix),
     desc: options.desc,
     version: options.version,
-    code: options.code,
-    timestamp
+    code: options.code
+    // metadata: metadata.toJSONObject(),
   }
 
   contract.id = await crypto.generateAddress(`${timestamp}_${keys.publicKey}`, constants.tokenPrefix)
@@ -40,6 +45,8 @@ async function createContract (options, secret, secondSecret) {
 
   transaction.signature = await crypto.sign(transaction, keys)
 
+  // console.log(transaction)
+
   if (secondSecret) {
     const secondKeys = crypto.getKeys(secondSecret)
     transaction.sign_signature = await crypto.secondSign(transaction, secondKeys)
@@ -49,7 +56,7 @@ async function createContract (options, secret, secondSecret) {
   return transaction
 }
 
-async function executeContract (options, secret, secondSecret) {
+async function send (options, secret, secondSecret) {
   const keys = crypto.getKeys(secret)
   let args = options.args
   if (args instanceof Array) args = JSON.stringify(args)
@@ -57,13 +64,11 @@ async function executeContract (options, secret, secondSecret) {
   const fee = DdnUtils.bignum.multiply(constants.net.fees.contract, constants.fixedPoint)
 
   const timestamp = slots.getTime() - config.clientDriftSeconds
-  const exe = {
-    public_key: keys.publicKey,
+  const opts = {
+    id: options.address,
     gas_limit: `${options.gasLimit}`,
-    address: options.address,
     method: options.method,
-    args,
-    timestamp
+    args
   }
   const trs = {
     nethash: config.nethash,
@@ -72,11 +77,8 @@ async function executeContract (options, secret, secondSecret) {
     recipientId: null,
     timestamp,
     senderPublicKey: keys.publicKey,
-    type: DdnUtils.assetTypes.CONTRACT_EXECUTE,
-    args: null,
-    asset: {
-      execute: exe
-    }
+    type: DdnUtils.assetTypes.CONTRACT_TRANSFER,
+    args: [opts]
   }
   // console.log(trs)
   trs.signature = await crypto.sign(trs, keys)
@@ -88,7 +90,7 @@ async function executeContract (options, secret, secondSecret) {
   return trs
 }
 
-async function transferContract (options, secret, secondSecret) {
+async function pay (options, secret, secondSecret) {
   const keys = crypto.getKeys(secret)
   let args = options.args
   if (args instanceof Array) args = JSON.stringify(args)
@@ -96,14 +98,13 @@ async function transferContract (options, secret, secondSecret) {
   const fee = DdnUtils.bignum.multiply(constants.net.fees.contract, constants.fixedPoint)
 
   const timestamp = slots.getTime() - config.clientDriftSeconds
-  const trans = {
+  const opts = {
+    id: options.id,
     gas_limit: `${options.gasLimit}`,
-    address: options.address,
     amount: options.amount,
     currency: options.currency,
     method: options.method,
-    args,
-    timestamp
+    args
   }
   const trs = {
     nethash: config.nethash,
@@ -113,10 +114,7 @@ async function transferContract (options, secret, secondSecret) {
     timestamp,
     senderPublicKey: keys.publicKey,
     type: DdnUtils.assetTypes.CONTRACT_TRANSFER,
-    args: null,
-    asset: {
-      transfer: trans
-    }
+    args: [opts]
   }
   // console.log(trs)
   trs.signature = await crypto.sign(trs, keys)
@@ -129,7 +127,7 @@ async function transferContract (options, secret, secondSecret) {
 }
 
 export default {
-  createContract,
-  executeContract,
-  transferContract
+  deploy,
+  send,
+  pay
 }
