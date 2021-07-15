@@ -53,6 +53,34 @@ call只能调用标注了@readonly的方法，也就是未对合约状态进行�
 ### send
 send只能通过交易进行调用，凡是对合约状态进行了修改，则只能通过send调用。这类方法没有任何标注或标注了@payable，消耗gas。
 
+## 智能合约本地调试
+为方便合约调试，我们提供了本地编译、运行智能合约的工具，可以在本地方便调试
+### 本地编译
+安装@ddn/ddn命令行工具，在控制台中运行：
+```
+ddn contract c -h 
+```
+输出：
+  -f, --file     code file
+  -c, --code     code body
+  -o, --out      built file outpath
+  -h, --help     Show help 
+编译合约：
+```
+ddn contract c -f path_to_contract_ts_file
+输出：
+compiled success!
+built file path: /home/wu/workspace/contract-demo
+compiled contract file: contract.js
+contract metadata file: metadata.json
+deploy this contract need gas: 33324
+```
+### 离线调试
+为方便开发，我们提供了离线调试方法和调试工具
+- 1. 直接运行
+按照上一节进行编译,如下编写测试文件，在vs code里直接运行
+to be contined ...
+
 ## 智能合约参考
 智能合约在DDN区块链上运行，链上数据是合约运行的基本环境。同时因为合约代码是在沙箱环境下执行，DVM会把必要的链上数据准备好发送到合约上下文。这些数据都是链上数据的拷贝，合约执行不会影响链上数据。
 
